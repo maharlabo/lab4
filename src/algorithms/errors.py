@@ -1,0 +1,2 @@
+class WrongInputData(Exception):
+    pass
