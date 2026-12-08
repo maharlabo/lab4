@@ -4,14 +4,16 @@ from functools import lru_cache
 @lru_cache(1000)
 def fibonacci_recursive(n: int) -> int:
     if n < 0:
-        raise WrongInputData
+        raise WrongInputData("Below zero")
+    if n >= 1000:
+        raise WrongInputData("Recursion limit")
     if n <= 1:
         return 1
     return fibonacci_recursive(n-1)+fibonacci_recursive(n-2)
 
 def fibonacci_iterative(n: int) -> int:
     if n < 0:
-        raise WrongInputData
+        raise WrongInputData("Below zero")
     if n <= 1:
         return 1
     n1 = 1
